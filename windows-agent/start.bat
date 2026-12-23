@@ -1,7 +1,24 @@
 @echo off
+chcp 65001 >nul
 setlocal
-if "%RELAY_WS%"=="" (echo è¯·å…ˆè®¾ç½® RELAY_WS çŽ¯å¢ƒå˜é‡ã€‚& pause & exit /b 1)
-if "%TAOBAO_MCP_DIR%"=="" set TAOBAO_MCP_DIR=%~dp0taobao-mcp
-python -m pip install -r "%~dp0requirements.txt"
-python "%~dp0agent.py"
-pause
+set HERE=%~dp0
+set PY=%HERE%.venv\Scripts\python.exe
+
+if not exist "%PY%" (
+  echo [´íÎó] ÕÒ²»µ½ÐéÄâ»·¾³£º%PY%
+  echo ÇëÏÈÔËÐÐ setup.ps1 Íê³É³õÊ¼»¯¡£
+  pause & exit /b 1
+)
+if "%RELAY_WS%"=="" (
+  echo [´íÎó] Î´ÉèÖÃ RELAY_WS£¬ÇëÏÈÔËÐÐ setup.ps1 »òÊÖ¶¯ÉèÖÃ£º
+  echo   setx RELAY_WS "wss://taobao-float-bridge.onrender.com/agent?token=ÄãµÄAGENT_TOKEN"
+  pause & exit /b 1
+)
+if "%TAOBAO_MCP_DIR%"=="" set TAOBAO_MCP_DIR=%HERE%taobao-mcp
+if "%TAOBAO_PYTHON%"=="" set TAOBAO_PYTHON=%PY%
+
+echo Æô¶¯ÌÔ±¦ MCP Agent£¬±£³Ö´Ë´°¿ÚÔËÐÐ£»¹Ø±Õ´°¿Ú¼´¶Ï¿ª¡£
+"%PY%" "%HERE%agent.py"
+echo.
+echo Agent ÒÑÍË³ö£¬°´ÈÎÒâ¼ü¹Ø±Õ¡£
+pause >nul
