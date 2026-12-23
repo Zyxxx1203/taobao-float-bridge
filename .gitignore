@@ -1,0 +1,7 @@
+**/__pycache__/
+**/.venv/
+**/user_data/
+**/output/
+**/config.local.toml
+.env
+*.log
